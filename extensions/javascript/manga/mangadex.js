@@ -7,7 +7,7 @@ const mangayomiSources = [{
   "typeSource": "single",
   "itemType": 0,
   "isNsfw": false,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "dateFormat": "",
   "dateFormatLocale": "",
   "pkgPath": "manga/mangadex.js"
@@ -92,12 +92,16 @@ class DefaultExtension extends MProvider {
       const f = JSON.parse((await this.client.get(`${this.api}/manga/${id}/feed?${q}`, this.h)).body);
       for (const c of f.data || []) {
         const at = c.attributes;
-        if (at.externalUrl || at.pages === 0) continue; // capítulos que solo están en otra web
+        // Los capítulos con licencia oficial (p. ej. MANGA Plus) no están en MangaDex: solo
+        // enlazan a la web oficial. Se dan como "external" para abrirlos allí.
+        const external = !!at.externalUrl;
+        if (!external && at.pages === 0) continue;
         const group = (c.relationships || []).find(r => r.type === "scanlation_group");
         const num = at.chapter ? `Cap. ${at.chapter}` : "Oneshot";
         chapters.push({
           name: at.title ? `${num} - ${at.title}` : num,
-          url: c.id,
+          url: external ? at.externalUrl : c.id,
+          external,
           dateUpload: String(new Date(at.publishAt || at.createdAt).getTime()),
           scanlator: group && group.attributes ? group.attributes.name : "",
         });
@@ -111,6 +115,7 @@ class DefaultExtension extends MProvider {
       author: [...new Set([...people("author"), ...people("artist")])].join(", "),
       genre: (a.tags || []).map(t => (t.attributes.name || {}).en).filter(Boolean),
       status: status === undefined ? 5 : status,
+      webUrl: `https://mangadex.org/title/${id}`,
       chapters,
     };
   }
