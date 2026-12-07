@@ -1,0 +1,24 @@
+[
+  {
+    "name": "MangaDex",
+    "id": 2612070001,
+    "baseUrl": "https://mangadex.org",
+    "apiUrl": "https://api.mangadex.org",
+    "lang": "all",
+    "typeSource": "single",
+    "iconUrl": "https://mangadex.org/favicon.ico",
+    "dateFormat": "",
+    "dateFormatLocale": "",
+    "isNsfw": false,
+    "hasCloudflare": false,
+    "sourceCodeUrl": "https://raw.githubusercontent.com/AlexSubx/Ocular-descargas/main/extensions/javascript/manga/mangadex.js",
+    "version": "1.0.0",
+    "isManga": true,
+    "itemType": 0,
+    "isFullData": false,
+    "appMinVerReq": "0.5.0",
+    "additionalParams": "",
+    "sourceCodeLanguage": 1,
+    "notes": "API oficial de MangaDex"
+  }
+]
